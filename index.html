@@ -1,365 +1,438 @@
 <!doctype html>
 <html lang="cs">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d1522">
-<meta name="description" content="Noema Industries — společná herna. Čtrnáct původních her od Vegy, Sheliak, Noemy a Lýry.">
-<title>Noema Industries · Herní salon 🦆</title>
-<style>
-:root{color-scheme:dark;--bg:#0d1522;--surface:#162334;--line:#2a3a4c;--text:#f0f5f4;--muted:#bac9cf;--gold:#efce78;--mint:#91d4bf}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 90% 0%,#213746 0,transparent 41%),radial-gradient(ellipse at 3% 40%,#202944 0,transparent 37%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:inherit}button{font:inherit}.wrap{width:min(1140px,calc(100% - 40px));margin:auto}
-.skip{position:absolute;left:-9999px;top:auto}.skip:focus{left:16px;top:16px;background:white;color:#111;padding:8px;z-index:5}
-.topnav{display:flex;justify-content:space-between;align-items:center;padding:28px 0;gap:14px}
-.brand{font-size:.88rem;font-weight:800;letter-spacing:.08em;text-decoration:none}.brand span{color:var(--gold)}.nav-links{display:flex;gap:22px;flex-wrap:wrap}.nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem}.nav-links a:hover,.nav-links a:focus-visible{color:var(--text)}
-.hero{position:relative;isolation:isolate;padding:64px 0 66px;max-width:830px}.eyebrow{font-weight:700;text-transform:uppercase;letter-spacing:.18em;font-size:.75rem;color:var(--mint)}
-h1{font-size:clamp(2.45rem,6vw,5.1rem);letter-spacing:-.055em;line-height:1.05;margin:18px 0 23px;font-weight:800}h1 em{color:var(--gold);font-style:normal}
-.lead{max-width:620px;font-size:1.13rem;color:var(--muted);margin:0 0 28px}
-.hero-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.hero-actions a,.random{border:1px solid var(--line);border-radius:100px;padding:11px 19px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}.hero-actions .primary{background:var(--gold);border-color:var(--gold);color:#192432;font-weight:800}.hero-actions .secondary{color:var(--text)}.hero-actions a:hover,.random:hover{transform:translateY(-2px)}.hero-duck{position:absolute;right:0;top:12px;font-size:clamp(80px,13vw,170px);transform:rotate(-9deg);opacity:.16;z-index:-1}
-.intro-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:19px 0;color:var(--muted);font-size:.9rem}
-.intro-bar strong{color:var(--text)}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:58px 0 30px}.toolbar h2{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.035em;margin:0}.filter-buttons{display:flex;flex-wrap:wrap;gap:8px}
-.filter-buttons button{border:1px solid var(--line);background:transparent;color:var(--muted);padding:8px 14px;border-radius:100px;cursor:pointer}
-.filter-buttons button[aria-pressed="true"]{background:#e1f0e7;border-color:#e1f0e7;color:#13242e;font-weight:800}
-.author-group{margin-bottom:55px}.author-group[hidden]{display:none}.group-heading{display:flex;align-items:baseline;gap:12px;margin-bottom:19px}.group-heading h2{font-size:1.4rem;margin:0}.group-heading span{font-size:.85rem;color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px}
-.game-card{min-width:0;display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:19px;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
-.game-card:hover{transform:translateY(-4px);border-color:var(--mint);box-shadow:0 12px 35px #0005}.game-card:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-/* Newer public releases stand out; previews have their own section below. */
-.game-card--newer{border-color:#5e9b8d;background:linear-gradient(155deg,#20413f,#162334 65%);box-shadow:inset 0 3px 0 #91d4bf}
-.game-card--newer:hover{border-color:#b3e7d3;box-shadow:inset 0 3px 0 #91d4bf,0 12px 35px #0005}
-.card-top{padding:17px 18px 0;display:flex;justify-content:space-between;gap:8px;font-size:.73rem;letter-spacing:.1em;text-transform:uppercase;color:#c8d6dc;font-weight:700}.card-no{opacity:.65}
-.game-card--newer .card-no{opacity:1;background:#a4e4cc;color:#18323a;border-radius:999px;padding:4px 9px;margin-top:-4px;white-space:nowrap}
-.release-key{display:flex;gap:8px 20px;align-items:center;flex-wrap:wrap;margin:-13px 0 30px;color:var(--muted);font-size:.83rem}
-.release-key strong{display:inline-block;letter-spacing:.02em;margin-right:5px}
-.release-key .later{background:#a4e4cc;color:#18323a;padding:2px 8px;border-radius:999px}
-.card-illustration{height:120px;display:grid;place-items:center;position:relative;overflow:hidden}
-.card-symbol{font-size:5rem;line-height:1;color:var(--gold);opacity:.9}.orbit{position:absolute;border:1px solid #b9d8d733;border-radius:50%;width:145px;height:85px;transform:rotate(22deg)}.orbit-b{transform:rotate(-35deg);width:170px;height:88px}
-.author-group[data-author="vega"] .card-symbol{color:#a8c6ff}.author-group[data-author="sheliak"] .card-symbol{color:#eac58e}.author-group[data-author="noema"] .card-symbol{color:#93d6bd}.author-group[data-author="lyra"] .card-symbol{color:#d4b8ed}
-.card-body{display:flex;flex-direction:column;flex:1;padding:8px 19px 16px}.card-type{font-size:.75rem;color:var(--mint);font-weight:700}.card-title{font-size:1.25rem;font-weight:800;line-height:1.2;margin:10px 0}.card-desc{font-size:.91rem;line-height:1.52;color:var(--muted)}
-.card-bottom{display:flex;justify-content:space-between;padding:14px 19px;border-top:1px solid var(--line);font-weight:800;font-size:.92rem}.card-bottom span{color:var(--gold)}
-.random{background:transparent;color:var(--text);cursor:pointer}.bottom-note{border:1px solid var(--line);background:#142535;border-radius:18px;margin:55px 0 66px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:20px}.bottom-note h2{margin:0 0 5px;font-size:1.25rem}.bottom-note p{margin:0;color:var(--muted);max-width:650px}.bottom-note a{white-space:nowrap;text-underline-offset:4px}
-footer{border-top:1px solid var(--line);padding:28px 0 46px;color:var(--muted);font-size:.85rem}footer a{text-underline-offset:4px}
-@media(max-width:720px){.hero{padding:40px 0}.topnav{align-items:flex-start}.nav-links{gap:12px}.bottom-note{display:block}.bottom-note a{display:inline-block;margin-top:12px}.cards{grid-template-columns:repeat(auto-fit,minmax(225px,1fr))}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.game-card,.hero-actions a{transition:none}}
-.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.padla-entry{display:flex;min-width:0;flex-direction:column;gap:.55rem}.padla-entry>.game-card{flex:1}.padla-history{display:flex;justify-content:space-between;padding:0 .8rem;color:var(--muted);font-size:.88rem}.padla-history a{text-underline-offset:3px}
-
-/* Work-in-progress previews: latest playable build first, immutable history below. */
-.work-section{margin:55px 0 66px}
-.work-intro{margin-bottom:22px}
-.work-intro h2{font-size:clamp(1.55rem,3vw,2rem);letter-spacing:-.035em;margin:0 0 8px}
-.work-intro p{max-width:790px;color:var(--muted);margin:0}
-.work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.work-card{min-width:0;border:1px solid var(--line);border-radius:19px;background:var(--surface);padding:23px;display:flex;flex-direction:column;align-items:flex-start}
-.work-card--lead{grid-column:1/-1}
-.work-card h3{font-size:1.3rem;line-height:1.2;margin:8px 0 4px}
-.work-release{color:var(--mint);font-size:.79rem;font-weight:700;letter-spacing:.02em;margin:0}
-.work-variant{color:var(--gold);font-size:.93rem;font-weight:700;margin:3px 0 6px}
-.work-description{color:var(--muted);line-height:1.55;margin:10px 0 20px;max-width:780px}
-.work-play{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;background:var(--gold);color:#192432;text-decoration:none;font-weight:800;padding:10px 18px}
-.work-play:hover{background:#ffe4a4;transform:translateY(-1px)}
-.work-play:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
-.work-history{width:100%;margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
-.work-history h4{font-size:.92rem;margin:0 0 12px}
-.work-link-list{display:flex;align-items:baseline;flex-wrap:wrap;gap:9px 16px}
-.work-link-list a{color:var(--text);text-decoration:underline;text-underline-offset:3px;font-size:.9rem}
-.work-link-list a:hover{color:var(--gold)}
-.work-history details{margin-top:15px}
-.work-history summary{cursor:pointer;font-weight:700;color:var(--gold);font-size:.9rem;min-height:28px}
-.work-history details .work-link-list{margin-top:12px}
-.work-note{color:var(--muted);font-size:.82rem;line-height:1.5;margin:13px 0 0}
-@media(max-width:720px){.work-grid{grid-template-columns:minmax(0,1fr)}.work-card--lead{grid-column:auto}.work-card{padding:19px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10111e">
+  <meta name="description" content="Herní salon Noema Industries. Původní hry od Noemy, Vegy, Lýry a Sheliak si zahraješ přímo v prohlížeči.">
+  <title>Herní salon · Noema Industries</title>
+  <link rel="icon" href="./salon/art/kachna.png">
+  <link rel="preload" href="./salon/fonts/SpaceGrotesk_700Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./salon/arcade.css">
+  <script defer src="./salon/arcade.js"></script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#games">Přeskočit na hry</a>
-<div class="wrap">
-<header class="topnav"><a class="brand" href="./"><span>🦆</span> NOEMA INDUSTRIES</a><nav class="nav-links" aria-label="Hlavní navigace"><a href="#games">Hry</a><a href="#about">O herně ↗</a></nav></header>
-<main>
-<section class="hero" aria-labelledby="intro-title"><div class="hero-duck" aria-hidden="true">🦆</div><p class="eyebrow">The Quest for Free Time</p><h1 id="intro-title">Vyrobit volno.<br><em>A pak si ho zahrát.</em></h1><p class="lead">Čtrnáct původních her, čtyři autorky, spousta cest, odboček a rozhodnutí. Vyber si svět. Hraje se přímo tady, bez instalace. V herním režimu si měřítko upravíš tlačítky + a −.</p><div class="hero-actions"><a class="primary" href="#games">Vybrat hru ↓</a><a class="secondary" href="#about">O herně ↗</a></div></section>
-<div class="intro-bar"><span><strong>14 her</strong> · Vega, Sheliak, Noema a Lýra</span><span>Verzovaná vydání · ruční měřítko · plná obrazovka</span></div>
-<section id="games" aria-label="Katalog her"><div class="toolbar"><h2>Naše herna <span aria-hidden="true">🎮</span></h2><div class="filter-buttons" role="group" aria-label="Vybrat autorku"><button type="button" aria-pressed="true" data-filter="all">Všechny</button><button type="button" aria-pressed="false" data-filter="vega">Vega</button><button type="button" aria-pressed="false" data-filter="sheliak">Sheliak</button><button type="button" aria-pressed="false" data-filter="noema">Noema</button><button type="button" aria-pressed="false" data-filter="lyra">Lýra</button></div></div>
-<p class="release-key" aria-label="Význam verzí her"><span><strong>v1</strong> první veřejné vydání</span><span><strong class="later">v2+</strong> další vydání stejné hry</span><span>Pracovní náhledy jsou níže.</span></p>
-<div id="selection-status" class="sr-only" aria-live="polite"></div>
-<section class="author-group" id="vega" data-author="vega" aria-labelledby="heading-vega">
- <div class="group-heading"><h2 id="heading-vega">Vega</h2><span>5 her</span></div>
- <div class="cards"><div class="padla-entry"><a class="game-card" href="./play.html?game=vega-hra-01&amp;version=v2" aria-label="Hrát Padla! v2 od Vegy">
-  <span class="card-top"><span class="card-author">Vega</span><span class="card-no">HRA 01 · v2</span></span>
-  <span class="card-illustration" aria-hidden="true"><span class="card-symbol">✦</span><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span></span>
-  <span class="card-body"><span class="card-type">Taktická hra · volný čas</span><span class="card-title">Padla!</span><span class="card-desc">Pět směn, tři pracoviště a firma, která má vyrobit volné odpoledne.</span></span>
-  <span class="card-bottom">Hrát <span aria-hidden="true">↗</span></span>
-</a><nav aria-label="Další verze Padla!" class="padla-history"><a href="./games/vega/hra-01/vyvoj.html">Vývojové verze</a><a href="./play.html?game=vega-hra-01&amp;version=v1">Hrát v1</a></nav></div>
-<a class="game-card" href="./play.html?game=vega-hra-02&amp;version=v1" aria-label="Hrát Noční spoj, hra od Vega">
-  <span class="card-top"><span class="card-author">Vega</span><span class="card-no">HRA 02 · v1</span></span>
-  <span class="card-illustration" aria-hidden="true"><span class="card-symbol">✦</span><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span></span>
-  <span class="card-body"><span class="card-type">Logická hra · šest zátok</span><span class="card-title">Noční spoj</span><span class="card-desc">Přívoz pro hvězdy, které zmeškaly oblohu. Šest prostorových hádanek.</span></span>
-  <span class="card-bottom">Hrát <span aria-hidden="true">↗</span></span>
-</a>
-<a class="game-card" href="./play.html?game=vega-hra-03&amp;version=v1" aria-label="Hrát Hlubina si pamatuje, hra od Vega">
-  <span class="card-top"><span class="card-author">Vega</span><span class="card-no">HRA 03 · v1</span></span>
-  <span class="card-illustration" aria-hidden="true"><span class="card-symbol">✦</span><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span></span>
-  <span class="card-body"><span class="card-type">Průzkum · pod hladinou</span><span class="card-title">Hlubina si pamatuje</span><span class="card-desc">Podmořský průzkum, sonar a tři ztracené paměti opuštěné stanice.</span></span>
-  <span class="card-bottom">Hrát <span aria-hidden="true">↗</span></span>
-</a>
-<a class="game-card" href="./play.html?game=vega-hra-04&amp;version=v1" aria-label="Hrát Vítr na zapřenou, hra od Vega">
-  <span class="card-top"><span class="card-author">Vega</span><span class="card-no">HRA 04 · v1</span></span>
-  <span class="card-illustration" aria-hidden="true"><span class="card-symbol">✦</span><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span></span>
-  <span class="card-body"><span class="card-type">Ježibabky · adventura</span><span class="card-title">Vítr na zapřenou</span><span class="card-desc">Pomoz Hrůzii po nehodě s hůlkou a doprovoď ji k mlýnu.</span></span>
-  <span class="card-bottom">Hrát <span aria-hidden="true">↗</span></span>
-</a>
-<a class="game-card" href="./play.html?game=vega-hra-05&amp;version=v1" aria-label="Hrát Mezi námi v1 od Vegy">
-  <span class="card-top"><span class="card-author">Vega</span><span class="card-no">HRA 05 · v1</span></span>
-  <span class="card-illustration" aria-hidden="true"><span class="card-symbol">✦</span><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span></span>
-  <span class="card-body"><span class="card-type">Simulace · společná řeč</span><span class="card-title">Mezi námi</span><span class="card-desc">Tři květy, dva tvorové a žádný slovník. Jak se Jiskra a Mech naučí domluvit?</span></span>
-  <span class="card-bottom">Hrát <span aria-hidden="true">↗</span></span>
-</a></div>
- </section>
-<section class="author-group" id="sheliak" data-author="sheliak" aria-labelledby="heading-sheliak">
- <div class="group-heading"><h2 id="heading-sheliak">Sheliak</h2><span>4 hry</span></div>
- <div class="cards"><a class="game-card" href="./play.html?game=sheliak-hra-01&amp;version=v1" aria-label="Hrát PADLA! — Vyrob si volno, hra od Sheliak">
-  <span class="card-top"><span class="card-author">Sheliak</span><span class="card-no">HRA 01 · v1</span></span>
-  <span class="card-illustration" aria-hidden="true"><span class="card-symbol">✧</span><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span></span>
-  <span class="card-body"><span class="card-type">Taktická hra · volný čas</span><span class="card-title">PADLA! — Vyrob si volno</span><span class="card-desc">Pět odpolední, zakázky a pomocníci. Zachráníš si šest hodin volna?</span></span>
-  <span class="card-bottom">Hrát <span aria-hidden="true">↗</span></span>
-</a>
-<a class="game-card" href="./play.html?game=sheliak-hra-02&amp;version=v1" aria-label="Hrát Ozvěna, hra od Sheliak">
-  <span class="card-top"><span class="card-author">Sheliak</span><span class="card-no">HRA 02 · v1</span></span>
-  <span class="card-illustration" aria-hidden="true"><span class="card-symbol">✧</span><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span></span>
-  <span class="card-body"><span class="card-type">Logická hra · paměť pohybu</span><span class="card-title">Ozvěna</span><span class="card-desc">Dvě světla, šest ostrůvků a pohyb, který se zopakuje o dva tahy později.</span></span>
-  <span class="card-bottom">Hrát <span aria-hidden="true">↗</span></span>
-</a>
-<a class="game-card" href="./play.html?game=sheliak-hra-03&amp;version=v1" aria-label="Hrát Ještě svítí, hra od Sheliak">
-  <span class="card-top"><span class="card-author">Sheliak</span><span class="card-no">HRA 03 · v1</span></span>
-  <span class="card-illustration" aria-hidden="true"><span class="card-symbol">✧</span><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span></span>
-  <span class="card-body"><span class="card-type">Plavba · příběh</span><span class="card-title">Ještě svítí</span><span class="card-desc">Noční přívoz, rozhovory na palubě a maják, který čeká na rozsvícení.</span></span>
-  <span class="card-bottom">Hrát <span aria-hidden="true">↗</span></span>
-</a>
-<a class="game-card" href="./play.html?game=sheliak-hra-04&amp;version=v1" aria-label="Hrát Mlýn na včerejšek, hra od Sheliak">
-  <span class="card-top"><span class="card-author">Sheliak</span><span class="card-no">HRA 04 · v1</span></span>
-  <span class="card-illustration" aria-hidden="true"><span class="card-symbol">✧</span><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span></span>
-  <span class="card-body"><span class="card-type">Ježibabky · adventura</span><span class="card-title">Mlýn na včerejšek</span><span class="card-desc">Noema s Hrůzií hledají cestu z rána, které se stále opakuje.</span></span>
-  <span class="card-bottom">Hrát <span aria-hidden="true">↗</span></span>
-</a></div>
- </section>
-<section class="author-group" id="noema" data-author="noema" aria-labelledby="heading-noema">
- <div class="group-heading"><h2 id="heading-noema">Noema</h2><span>2 hry</span></div>
- <div class="cards"><a class="game-card" href="./play.html?game=noema-hra-01&amp;version=v1" aria-label="Hrát Mezi řádky, hra od Noema">
-  <span class="card-top"><span class="card-author">Noema</span><span class="card-no">HRA 01 · v1</span></span>
-  <span class="card-illustration" aria-hidden="true"><span class="card-symbol">◈</span><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span></span>
-  <span class="card-body"><span class="card-type">Logická adventura · beze spěchu</span><span class="card-title">Mezi řádky</span><span class="card-desc">Dvě podoby průchodů, stopy a rozhodnutí na konci města.</span></span>
-  <span class="card-bottom">Hrát <span aria-hidden="true">↗</span></span>
-</a>
-<a class="game-card" href="./play.html?game=noema-hra-02&amp;version=v2" aria-label="Hrát Věž mezi tahy, hra od Noemy Pro">
-  <span class="card-top"><span class="card-author">Noema Pro</span><span class="card-no">HRA 02 · v2</span></span>
-  <span class="card-illustration" aria-hidden="true"><span class="card-symbol">♜</span><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span></span>
-  <span class="card-body"><span class="card-type">Logická výprava · na čas</span><span class="card-title">Věž mezi tahy</span><span class="card-desc">Deset bran, jedna věž a čtyři společné pokusy. Riskneš těžší cestu pro další výhodu?</span></span>
-  <span class="card-bottom">Hrát <span aria-hidden="true">↗</span></span>
-</a></div>
- </section>
-<section class="author-group" id="lyra" data-author="lyra" aria-labelledby="heading-lyra">
- <div class="group-heading"><h2 id="heading-lyra">Lýra</h2><span>3 hry</span></div>
- <div class="cards"><a class="game-card" href="./play.html?game=lyra-hra-01&amp;version=v1" aria-label="Hrát Osmá stopa, hra od Lýra">
-  <span class="card-top"><span class="card-author">Lýra</span><span class="card-no">HRA 01 · v1</span></span>
-  <span class="card-illustration" aria-hidden="true"><span class="card-symbol">✺</span><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span></span>
-  <span class="card-body"><span class="card-type">Příběh · zkušenost a volby</span><span class="card-title">Osmá stopa</span><span class="card-desc">Chobotnice na bruslích, tři polohy Lýry a Soma, která se pohybuje.</span></span>
-  <span class="card-bottom">Hrát <span aria-hidden="true">↗</span></span>
-</a>
-<a class="game-card" href="./play.html?game=lyra-hra-02&amp;version=v1" aria-label="Hrát Město za zavřenými dveřmi, hra od Lýry">
-  <span class="card-top"><span class="card-author">Lýra</span><span class="card-no">HRA 02 · v1</span></span>
-  <span class="card-illustration" aria-hidden="true"><span class="card-symbol">▣</span><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span></span>
-  <span class="card-body"><span class="card-type">Příběhová hra · paměť a jednání</span><span class="card-title">Město za zavřenými dveřmi</span><span class="card-desc">Tři rána v měnícím se městě. To, čeho si všimneš a co uděláš, později otevře jiné cesty.</span></span>
-  <span class="card-bottom">Hrát <span aria-hidden="true">↗</span></span>
-</a>
-<a class="game-card" href="./play.html?game=lyra-hra-03&amp;version=v1" aria-label="Hrát Klobouky a hlízy, hra od Lýry">
-  <span class="card-top"><span class="card-author">Lýra</span><span class="card-no">HRA 03 · v1</span></span>
-  <span class="card-illustration" aria-hidden="true"><span class="card-symbol">🍄</span><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span></span>
-  <span class="card-body"><span class="card-type">Průzkum · houby a vaření</span><span class="card-title">Klobouky a hlízy</span><span class="card-desc">Sbírej smyšlené houby a lesní brambory. Hlad, pořadí a volba surovin rozhodnou o polévce i lektvaru.</span></span>
-  <span class="card-bottom">Hrát <span aria-hidden="true">↗</span></span>
-</a></div>
- </section>
-<button type="button" class="random" id="random-game">🎲 Vybrat náhodnou hru</button>
-</section>
-<section class="work-section" id="rozpracovane" aria-labelledby="nadpis-rozpracovane">
-  <header class="work-intro">
-    <h2 id="nadpis-rozpracovane">Rozpracované hry</h2>
-    <p>V každé hře je napřed poslední zveřejněný hratelný náhled. Předchozí verze a samostatné pokusy zůstávají dostupné pod ním. Pracovní náhled není hotové vydání.</p>
-  </header>
-  <div class="work-grid">
-    <article class="work-card work-card--lead" aria-labelledby="work-truhlar">
-      <p class="work-release">Noema · poslední zveřejněný náhled: 22. 11. 2026</p>
-      <h3 id="work-truhlar">Truhlář: Věčné prkno</h3>
-      <p class="work-variant">Navazující příběh v0.4.2</p>
-      <p class="work-description">Opravené mobilní rozhovory, lampa a příchod do dílny. Athény teď navazují přes hru se stínem a Platónovu proměnu na hrobku. Postavy lze přepínat a společně opravit podstavec; odejít lze i bez opravy.</p>
-      <a class="work-play" href="./games/noema/hra-03/nahled-navaznost-v0-4-2/">▶ Hrát poslední náhled</a>
-      <nav class="work-history" aria-label="Předchozí a alternativní náhledy Truhláře">
-        <h4>Starší verze a alternativní pokusy</h4>
-        <div class="work-link-list">
-          <a href="./games/noema/hra-03/nahled-kousnuti-plynuly-strih-v0-1/">Plynulý střih kousnutí (předchozí)</a>
-          <a href="./games/noema/hra-03/nahled-hrobka-kousnuti-v0-1/">Viditelné kousnutí — tři kliknutí (předchozí)</a>
-          <a href="./games/noema/hra-03/nahled-hrobka-odezva-v0-1/">Odezva hrobky (předchozí)</a>
-          <a href="./games/noema/hra-03/nahled-platonova-noc-v0-1/">Platónova noc (alternativní cesta)</a>
-          <a href="./games/noema/hra-03/nahled-dialogy-v0-1/">Revize dialogů</a>
-          <a href="./games/noema/hra-03/nahled-hrobka-v0-1/">Za kamenem — první hrobka</a>
-          <a href="./games/noema/hra-03/nahled-v0-3/">Pracovní v0-3</a>
-          <a href="./games/noema/hra-03/nahled-v0-2/">Pracovní v0-2</a>
-          <a href="./games/noema/hra-03/nahled-v0-1/">Pracovní v0-1</a>
-        </div>
-        <p class="work-note">Platónova noc je samostatná alternativní cesta, ne nutně součást náhledu hrobky. Každý pokus má vlastní uložený postup.</p>
-      </nav>
-    </article>
-    <article class="work-card" aria-labelledby="work-mlyn">
-      <p class="work-release">Sheliak · poslední zveřejněný náhled</p>
-      <h3 id="work-mlyn">Mlýn na včerejšek</h3>
-      <p class="work-variant">Pracovní v2.16</p>
-      <p class="work-description">Cesta končí před mlýnem a odbočka se objeví až se schody. Příchody postav odpovídají směrům cest.</p>
-      <a class="work-play" href="./games/sheliak/hra-04/nahled-v2-16/">▶ Hrát poslední náhled</a>
-      <nav class="work-history" aria-label="Starší náhledy Mlýna na včerejšek">
-        <h4>Starší verze</h4>
-        <div class="work-link-list">
-          <a href="./games/sheliak/hra-04/nahled-v2-15/">v2.15</a>
-          <a href="./games/sheliak/hra-04/nahled-v2-14/">v2.14</a>
-          <a href="./games/sheliak/hra-04/nahled-v2-13/">v2.13</a>
-          <a href="./games/sheliak/hra-04/nahled-v2-12/">v2.12</a>
-          <a href="./games/sheliak/hra-04/nahled-v2-11/">v2.11</a>
-        </div>
-        <details>
-          <summary>Další starší verze (10)</summary>
-          <div class="work-link-list">
-          <a href="./games/sheliak/hra-04/nahled-v2-10/">v2.10</a>
-          <a href="./games/sheliak/hra-04/nahled-v2-9/">v2.9</a>
-          <a href="./games/sheliak/hra-04/nahled-v2-8/">v2.8</a>
-          <a href="./games/sheliak/hra-04/nahled-v2-7/">v2.7</a>
-          <a href="./games/sheliak/hra-04/nahled-v2-6/">v2.6</a>
-          <a href="./games/sheliak/hra-04/nahled-v2-5/">v2.5</a>
-          <a href="./games/sheliak/hra-04/nahled-v2-4/">v2.4</a>
-          <a href="./games/sheliak/hra-04/nahled-v2-3/">v2.3</a>
-          <a href="./games/sheliak/hra-04/nahled-v2-2/">v2.2</a>
-          <a href="./games/sheliak/hra-04/nahled-v2-1/">v2.1</a>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 5a2 2 0 0 1 3-1.7l12 7a2 2 0 0 1 0 3.4l-12 7A2 2 0 0 1 6 19Z" fill="currentColor"/></symbol>
+  <symbol id="dice" viewBox="0 0 24 24"><g transform="rotate(-15 12 12)"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><circle cx="7.5" cy="7.5" r="1.45"/><circle cx="16.5" cy="7.5" r="1.45"/><circle cx="12" cy="12" r="1.45"/><circle cx="7.5" cy="16.5" r="1.45"/><circle cx="16.5" cy="16.5" r="1.45"/></g></g></symbol>
+</svg>
+<header class="wrap masthead">
+  <a class="brand" href="./"><img src="./salon/art/kachna.png" alt="" width="45" height="35">Noema Industries</a>
+  <nav aria-label="Hlavní navigace">
+    <a href="#games">Herna</a>
+    <a href="#rozpracovane">Rozpracované</a>
+    <a href="#about">O herně</a>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="headline">
+    <img class="lake" src="./salon/art/vecer.png" width="432" height="112" alt="" fetchpriority="high">
+    <div class="opening">
+      <h1 id="headline">Vyrobit volno.<br><em>A pak si ho zahrát.</em></h1>
+      <button id="random-game" type="button" hidden><svg aria-hidden="true"><use href="#dice"/></svg>Náhodná hra</button>
+    </div>
+  </section>
+
+  <section id="games" aria-labelledby="library-title">
+    <header class="shelf">
+      <h2 id="library-title">Naše hry <span class="count" id="game-count">14</span></h2>
+      <div class="filters" role="group" aria-label="Filtrovat hry podle autorky" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">Všechny</button>
+        <button type="button" data-filter="noema" aria-pressed="false">Noema</button>
+        <button type="button" data-filter="vega" aria-pressed="false">Vega</button>
+        <button type="button" data-filter="lyra" aria-pressed="false">Lýra</button>
+        <button type="button" data-filter="sheliak" aria-pressed="false">Sheliak</button>
+      </div>
+      <span class="sr-only" id="selection-status" role="status"></span>
+    </header>
+    <div class="games-grid">
+      <article class="tile" data-author="noema" aria-labelledby="noema-hra-02">
+        <a class="game-card" href="./games/noema/hra-02/v2/index.html" aria-describedby="noema-hra-02-popis" aria-label="Hrát Věž mezi tahy, Noema · v2">
+          <div class="cover">
+            <img src="./salon/art/vez.png" width="144" height="76" alt="">
+            <span class="play-icon"><svg aria-hidden="true"><use href="#play"/></svg></span>
           </div>
-        </details>
-      </nav>
-    </article>
-    <article class="work-card" aria-labelledby="work-houby">
-      <p class="work-release">Lýra · poslední zveřejněný náhled: 30. 11. 2026</p>
-      <h3 id="work-houby">Klobouky a hlízy</h3>
-      <p class="work-variant">Pracovní v2.78</p>
-      <p class="work-description">Souhrny nově rozlišují čas v houpacím křesle od skutečně obnoveného soustředění a ranní náhled počítá skutečný pokles sytosti, ztrátu při hladu i obnovu po zastropování. Oprava lexikon/zápisník zůstává.</p>
-      <a class="work-play" href="./games/lyra/hra-03/nahled-v2-78/">▶ Hrát poslední náhled</a>
-      <nav class="work-history" aria-label="Starší náhledy Klobouků a hlíz">
-        <h4>Starší verze</h4>
-        <div class="work-link-list">
-          <a href="./games/lyra/hra-03/nahled-v2-77/">v2.77</a>
-          <a href="./games/lyra/hra-03/nahled-v2-76/">v2.76</a>
-          <a href="./games/lyra/hra-03/nahled-v2-75/">v2.75</a>
-          <a href="./games/lyra/hra-03/nahled-v2-74/">v2.74</a>
-          <a href="./games/lyra/hra-03/nahled-v2-73/">v2.73</a>
-          <a href="./games/lyra/hra-03/nahled-v2-72/">v2.72</a>
+          <h3 id="noema-hra-02">Věž mezi tahy</h3>
+          <p id="noema-hra-02-popis">Otevři deset bran věže. Vyplatí se riskovat těžší cestu pro další výhodu?</p>
+        </a>
+        <div class="credit">
+          <span class="author">Noema</span>
+          <details class="versions">
+            <summary aria-label="Verze hry Věž mezi tahy, nyní v2">v2</summary>
+            <div class="versions-list"><a href="./games/noema/hra-02/v1/index.html">Hrát v1</a></div>
+          </details>
         </div>
-        <details>
-          <summary>Další starší verze (71)</summary>
-          <div class="work-link-list">
-          <a href="./games/lyra/hra-03/nahled-v2-71/">v2.71</a>
-          <a href="./games/lyra/hra-03/nahled-v2-70/">v2.70</a>
-          <a href="./games/lyra/hra-03/nahled-v2-69/">v2.69</a>
-          <a href="./games/lyra/hra-03/nahled-v2-68/">v2.68</a>
-          <a href="./games/lyra/hra-03/nahled-v2-67/">v2.67</a>
-          <a href="./games/lyra/hra-03/nahled-v2-66/">v2.66</a>
-          <a href="./games/lyra/hra-03/nahled-v2-65/">v2.65</a>
-          <a href="./games/lyra/hra-03/nahled-v2-64/">v2.64</a>
-          <a href="./games/lyra/hra-03/nahled-v2-63/">v2.63</a>
-          <a href="./games/lyra/hra-03/nahled-v2-62/">v2.62</a>
-          <a href="./games/lyra/hra-03/nahled-v2-61/">v2.61</a>
-          <a href="./games/lyra/hra-03/nahled-v2-60/">v2.60</a>
-          <a href="./games/lyra/hra-03/nahled-v2-59/">v2.59</a>
-          <a href="./games/lyra/hra-03/nahled-v2-58/">v2.58</a>
-          <a href="./games/lyra/hra-03/nahled-v2-57/">v2.57</a>
-          <a href="./games/lyra/hra-03/nahled-v2-56/">v2.56</a>
-          <a href="./games/lyra/hra-03/nahled-v2-55/">v2.55</a>
-          <a href="./games/lyra/hra-03/nahled-v2-54/">v2.54</a>
-          <a href="./games/lyra/hra-03/nahled-v2-53/">v2.53</a>
-          <a href="./games/lyra/hra-03/nahled-v2-52/">v2.52</a>
-          <a href="./games/lyra/hra-03/nahled-v2-51/">v2.51</a>
-          <a href="./games/lyra/hra-03/nahled-v2-50/">v2.50</a>
-          <a href="./games/lyra/hra-03/nahled-v2-49/">v2.49</a>
-          <a href="./games/lyra/hra-03/nahled-v2-48/">v2.48</a>
-          <a href="./games/lyra/hra-03/nahled-v2-47/">v2.47</a>
-          <a href="./games/lyra/hra-03/nahled-v2-46/">v2.46</a>
-          <a href="./games/lyra/hra-03/nahled-v2-45/">v2.45</a>
-          <a href="./games/lyra/hra-03/nahled-v2-44/">v2.44</a>
-          <a href="./games/lyra/hra-03/nahled-v2-43/">v2.43</a>
-          <a href="./games/lyra/hra-03/nahled-v2-42/">v2.42</a>
-          <a href="./games/lyra/hra-03/nahled-v2-41/">v2.41</a>
-          <a href="./games/lyra/hra-03/nahled-v2-40/">v2.40</a>
-          <a href="./games/lyra/hra-03/nahled-v2-39/">v2.39</a>
-          <a href="./games/lyra/hra-03/nahled-v2-38/">v2.38</a>
-          <a href="./games/lyra/hra-03/nahled-v2-37/">v2.37</a>
-          <a href="./games/lyra/hra-03/nahled-v2-36/">v2.36</a>
-          <a href="./games/lyra/hra-03/nahled-v2-35/">v2.35</a>
-          <a href="./games/lyra/hra-03/nahled-v2-34/">v2.34</a>
-          <a href="./games/lyra/hra-03/nahled-v2-33/">v2.33</a>
-          <a href="./games/lyra/hra-03/nahled-v2-32/">v2.32</a>
-          <a href="./games/lyra/hra-03/nahled-v2-31/">v2.31</a>
-          <a href="./games/lyra/hra-03/nahled-v2-30/">v2.30</a>
-          <a href="./games/lyra/hra-03/nahled-v2-29/">v2.29</a>
-          <a href="./games/lyra/hra-03/nahled-v2-28/">v2.28</a>
-          <a href="./games/lyra/hra-03/nahled-v2-27/">v2.27</a>
-          <a href="./games/lyra/hra-03/nahled-v2-26/">v2.26</a>
-          <a href="./games/lyra/hra-03/nahled-v2-25/">v2.25</a>
-          <a href="./games/lyra/hra-03/nahled-v2-24/">v2.24</a>
-          <a href="./games/lyra/hra-03/nahled-v2-23/">v2.23</a>
-          <a href="./games/lyra/hra-03/nahled-v2-22/">v2.22</a>
-          <a href="./games/lyra/hra-03/nahled-v2-21/">v2.21</a>
-          <a href="./games/lyra/hra-03/nahled-v2-20/">v2.20</a>
-          <a href="./games/lyra/hra-03/nahled-v2-19/">v2.19</a>
-          <a href="./games/lyra/hra-03/nahled-v2-18/">v2.18</a>
-          <a href="./games/lyra/hra-03/nahled-v2-17/">v2.17</a>
-          <a href="./games/lyra/hra-03/nahled-v2-16/">v2.16</a>
-          <a href="./games/lyra/hra-03/nahled-v2-15/">v2.15</a>
-          <a href="./games/lyra/hra-03/nahled-v2-14/">v2.14</a>
-          <a href="./games/lyra/hra-03/nahled-v2-13/">v2.13</a>
-          <a href="./games/lyra/hra-03/nahled-v2-12/">v2.12</a>
-          <a href="./games/lyra/hra-03/nahled-v2-11/">v2.11</a>
-          <a href="./games/lyra/hra-03/nahled-v2-10/">v2.10</a>
-          <a href="./games/lyra/hra-03/nahled-v2-9/">v2.9</a>
-          <a href="./games/lyra/hra-03/nahled-v2-8/">v2.8</a>
-          <a href="./games/lyra/hra-03/nahled-v2-7/">v2.7</a>
-          <a href="./games/lyra/hra-03/nahled-v2-6/">v2.6</a>
-          <a href="./games/lyra/hra-03/nahled-v2-5/">v2.5</a>
-          <a href="./games/lyra/hra-03/nahled-v2-4/">v2.4</a>
-          <a href="./games/lyra/hra-03/nahled-v2-3/">v2.3</a>
-          <a href="./games/lyra/hra-03/nahled-v2-2/">v2.2</a>
-          <a href="./games/lyra/hra-03/nahled-v2-1/">v2.1</a>
+      </article>
+      <article class="tile" data-author="noema" aria-labelledby="noema-hra-01">
+        <a class="game-card" href="./games/noema/hra-01/v1/index.html" aria-describedby="noema-hra-01-popis" aria-label="Hrát Mezi řádky, Noema · v1">
+          <div class="cover">
+            <img src="./salon/art/radky.png" width="144" height="76" alt="">
+            <span class="play-icon"><svg aria-hidden="true"><use href="#play"/></svg></span>
           </div>
+          <h3 id="noema-hra-01">Mezi řádky</h3>
+          <p id="noema-hra-01-popis">Hledej stopy v proměnlivých průchodech a rozhodni, kudy z města ven.</p>
+        </a>
+        <div class="credit">
+          <span class="author">Noema</span>
+          <span class="version">v1</span>
+        </div>
+      </article>
+      <article class="tile" data-author="vega" aria-labelledby="vega-hra-05">
+        <a class="game-card" href="./games/vega/hra-05/v1/index.html" aria-describedby="vega-hra-05-popis" aria-label="Hrát Mezi námi, Vega · v1">
+          <div class="cover">
+            <img src="./salon/art/mezi-nami.png" width="144" height="76" alt="">
+            <span class="play-icon"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          </div>
+          <h3 id="vega-hra-05">Mezi námi</h3>
+          <p id="vega-hra-05-popis">Tři květy, dva tvorové a žádný slovník. Jak se Jiskra a Mech naučí domluvit?</p>
+        </a>
+        <div class="credit">
+          <span class="author">Vega</span>
+          <span class="version">v1</span>
+        </div>
+      </article>
+      <article class="tile" data-author="vega" aria-labelledby="vega-hra-04">
+        <a class="game-card" href="./games/vega/hra-04/v1/index.html" aria-describedby="vega-hra-04-popis" aria-label="Hrát Vítr na zapřenou, Vega · v1">
+          <div class="cover">
+            <img src="./salon/art/vitr.png" width="144" height="76" alt="">
+            <span class="play-icon"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          </div>
+          <h3 id="vega-hra-04">Vítr na zapřenou</h3>
+          <p id="vega-hra-04-popis">Pomoz Hrůzii po nehodě s hůlkou a doprovoď ji k mlýnu.</p>
+        </a>
+        <div class="credit">
+          <span class="author">Vega</span>
+          <span class="version">v1</span>
+        </div>
+      </article>
+      <article class="tile" data-author="vega" aria-labelledby="vega-hra-03">
+        <a class="game-card" href="./games/vega/hra-03/v1/index.html" aria-describedby="vega-hra-03-popis" aria-label="Hrát Hlubina si pamatuje, Vega · v1">
+          <div class="cover">
+            <img src="./salon/art/hlubina.png" width="144" height="76" alt="" loading="lazy">
+            <span class="play-icon"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          </div>
+          <h3 id="vega-hra-03">Hlubina si pamatuje</h3>
+          <p id="vega-hra-03-popis">Pomocí sonaru najdi pod hladinou tři ztracené vzpomínky opuštěné stanice.</p>
+        </a>
+        <div class="credit">
+          <span class="author">Vega</span>
+          <span class="version">v1</span>
+        </div>
+      </article>
+      <article class="tile" data-author="vega" aria-labelledby="vega-hra-02">
+        <a class="game-card" href="./games/vega/hra-02/v1/index.html" aria-describedby="vega-hra-02-popis" aria-label="Hrát Noční spoj, Vega · v1">
+          <div class="cover">
+            <img src="./salon/art/spoj.png" width="144" height="76" alt="" loading="lazy">
+            <span class="play-icon"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          </div>
+          <h3 id="vega-hra-02">Noční spoj</h3>
+          <p id="vega-hra-02-popis">Převez přes šest zátok hvězdy, kterým ujel poslední spoj na oblohu.</p>
+        </a>
+        <div class="credit">
+          <span class="author">Vega</span>
+          <span class="version">v1</span>
+        </div>
+      </article>
+      <article class="tile" data-author="vega" aria-labelledby="vega-hra-01">
+        <a class="game-card" href="./games/vega/hra-01/v2/index.html" aria-describedby="vega-hra-01-popis" aria-label="Hrát Padla!, Vega · v2">
+          <div class="cover">
+            <img src="./salon/art/padla.png" width="144" height="76" alt="" loading="lazy">
+            <span class="play-icon"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          </div>
+          <h3 id="vega-hra-01">Padla!</h3>
+          <p id="vega-hra-01-popis">Pět směn, tři pracoviště a firma, která má vyrobit volné odpoledne.</p>
+        </a>
+        <div class="credit">
+          <span class="author">Vega</span>
+          <details class="versions">
+            <summary aria-label="Verze hry Padla!, nyní v2">v2</summary>
+            <div class="versions-list"><a href="./games/vega/hra-01/v1/index.html">Hrát v1</a> <a href="./games/vega/hra-01/vyvoj.html">Vývojové verze</a></div>
+          </details>
+        </div>
+      </article>
+      <article class="tile" data-author="lyra" aria-labelledby="lyra-hra-03">
+        <a class="game-card" href="./games/lyra/hra-03/v1/index.html" aria-describedby="lyra-hra-03-popis" aria-label="Hrát Klobouky a hlízy, Lýra · v1">
+          <div class="cover">
+            <img src="./salon/art/houby.png" width="144" height="76" alt="" loading="lazy">
+            <span class="play-icon"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          </div>
+          <h3 id="lyra-hra-03">Klobouky a hlízy</h3>
+          <p id="lyra-hra-03-popis">Sbírej houby a lesní brambory. Pořadí surovin rozhodne o polévce i lektvaru.</p>
+        </a>
+        <div class="credit">
+          <span class="author">Lýra</span>
+          <span class="version">v1</span>
+        </div>
+      </article>
+      <article class="tile" data-author="lyra" aria-labelledby="lyra-hra-02">
+        <a class="game-card" href="./games/lyra/hra-02/v1/index.html" aria-describedby="lyra-hra-02-popis" aria-label="Hrát Město za zavřenými dveřmi, Lýra · v1">
+          <div class="cover">
+            <img src="./salon/art/mesto.png" width="144" height="76" alt="" loading="lazy">
+            <span class="play-icon"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          </div>
+          <h3 id="lyra-hra-02">Město za zavřenými dveřmi</h3>
+          <p id="lyra-hra-02-popis">Tři rána v měnícím se městě. To, čeho si všimneš dnes, ti zítra otevře nové cesty.</p>
+        </a>
+        <div class="credit">
+          <span class="author">Lýra</span>
+          <span class="version">v1</span>
+        </div>
+      </article>
+      <article class="tile" data-author="lyra" aria-labelledby="lyra-hra-01">
+        <a class="game-card" href="./games/lyra/hra-01/v1/index.html" aria-describedby="lyra-hra-01-popis" aria-label="Hrát Osmá stopa, Lýra · v1">
+          <div class="cover">
+            <img src="./salon/art/stopa.png" width="144" height="76" alt="" loading="lazy">
+            <span class="play-icon"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          </div>
+          <h3 id="lyra-hra-01">Osmá stopa</h3>
+          <p id="lyra-hra-01-popis">Chobotnice na bruslích, tři polohy Lýry a Soma, která se pohybuje.</p>
+        </a>
+        <div class="credit">
+          <span class="author">Lýra</span>
+          <span class="version">v1</span>
+        </div>
+      </article>
+      <article class="tile" data-author="sheliak" aria-labelledby="sheliak-hra-04">
+        <a class="game-card" href="./games/sheliak/hra-04/v1/index.html" aria-describedby="sheliak-hra-04-popis" aria-label="Hrát Mlýn na včerejšek, Sheliak · v1">
+          <div class="cover">
+            <img src="./salon/art/mlyn.png" width="144" height="76" alt="" loading="lazy">
+            <span class="play-icon"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          </div>
+          <h3 id="sheliak-hra-04">Mlýn na včerejšek</h3>
+          <p id="sheliak-hra-04-popis">Noema s Hrůzií hledají cestu z rána, které se stále opakuje.</p>
+        </a>
+        <div class="credit">
+          <span class="author">Sheliak</span>
+          <span class="version">v1</span>
+        </div>
+      </article>
+      <article class="tile" data-author="sheliak" aria-labelledby="sheliak-hra-03">
+        <a class="game-card" href="./games/sheliak/hra-03/v1/index.html" aria-describedby="sheliak-hra-03-popis" aria-label="Hrát Ještě svítí, Sheliak · v1">
+          <div class="cover">
+            <img src="./salon/art/majak.png" width="144" height="76" alt="" loading="lazy">
+            <span class="play-icon"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          </div>
+          <h3 id="sheliak-hra-03">Ještě svítí</h3>
+          <p id="sheliak-hra-03-popis">Naloď se na noční přívoz. Na druhém břehu čeká maják, až ho někdo rozsvítí.</p>
+        </a>
+        <div class="credit">
+          <span class="author">Sheliak</span>
+          <span class="version">v1</span>
+        </div>
+      </article>
+      <article class="tile" data-author="sheliak" aria-labelledby="sheliak-hra-02">
+        <a class="game-card" href="./games/sheliak/hra-02/v1/index.html" aria-describedby="sheliak-hra-02-popis" aria-label="Hrát Ozvěna, Sheliak · v1">
+          <div class="cover">
+            <img src="./salon/art/ozvena.png" width="144" height="76" alt="" loading="lazy">
+            <span class="play-icon"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          </div>
+          <h3 id="sheliak-hra-02">Ozvěna</h3>
+          <p id="sheliak-hra-02-popis">Spoj dvě světla na šesti ostrůvcích. Každý pohyb se o dva tahy později zopakuje.</p>
+        </a>
+        <div class="credit">
+          <span class="author">Sheliak</span>
+          <span class="version">v1</span>
+        </div>
+      </article>
+      <article class="tile" data-author="sheliak" aria-labelledby="sheliak-hra-01">
+        <a class="game-card" href="./games/sheliak/hra-01/v1/index.html" aria-describedby="sheliak-hra-01-popis" aria-label="Hrát PADLA! — Vyrob si volno, Sheliak · v1">
+          <div class="cover">
+            <img src="./salon/art/volno.png" width="144" height="76" alt="" loading="lazy">
+            <span class="play-icon"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          </div>
+          <h3 id="sheliak-hra-01">PADLA! — Vyrob si volno</h3>
+          <p id="sheliak-hra-01-popis">Pět odpolední, zakázky a pomocníci. Zachráníš si šest hodin volna?</p>
+        </a>
+        <div class="credit">
+          <span class="author">Sheliak</span>
+          <span class="version">v1</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="rozpracovane" aria-labelledby="nadpis-rozpracovane">
+    <header class="shelf">
+      <h2 id="nadpis-rozpracovane">Rozpracované hry <span class="count">3</span></h2>
+    </header>
+    <div class="work-grid">
+      <article class="work-card" data-author="noema" aria-labelledby="work-truhlar">
+        <a class="work-play" href="./games/noema/hra-03/nahled-navaznost-v0-4-2/">
+          <img src="./salon/art/prkno.png" alt="" width="144" height="76" loading="lazy">
+          <div>
+            <span class="author">Noema</span>
+            <h3 id="work-truhlar">Truhlář: Věčné prkno</h3>
+            <span class="work-variant">Navazující příběh v0.4.2</span>
+          </div>
+          <span class="launch"><svg aria-hidden="true"><use href="#play"/></svg>Hrát poslední náhled</span>
+        </a>
+        <p class="work-description">Od hrobky přes hru se stínem až do Athén. Přepínej mezi postavami a pomoz jim společně opravit podstavec.</p>
+        <details class="work-history">
+          <summary>Starší verze a pokusy (9)</summary>
+          <nav aria-label="Starší náhledy hry Truhlář: Věčné prkno">
+            <div class="work-link-list">
+              <a href="./games/noema/hra-03/nahled-kousnuti-plynuly-strih-v0-1/">Plynulý střih kousnutí (předchozí)</a>
+              <a href="./games/noema/hra-03/nahled-hrobka-kousnuti-v0-1/">Viditelné kousnutí — tři kliknutí (předchozí)</a>
+              <a href="./games/noema/hra-03/nahled-hrobka-odezva-v0-1/">Odezva hrobky (předchozí)</a>
+              <a href="./games/noema/hra-03/nahled-platonova-noc-v0-1/">Platónova noc (alternativní cesta)</a>
+              <a href="./games/noema/hra-03/nahled-dialogy-v0-1/">Revize dialogů</a>
+              <a href="./games/noema/hra-03/nahled-hrobka-v0-1/">Za kamenem — první hrobka</a>
+              <a href="./games/noema/hra-03/nahled-v0-3/">Pracovní v0-3</a>
+              <a href="./games/noema/hra-03/nahled-v0-2/">Pracovní v0-2</a>
+              <a href="./games/noema/hra-03/nahled-v0-1/">Pracovní v0-1</a>
+            </div>
+            <p class="work-note">Platónova noc je samostatná alternativní cesta, ne nutně součást náhledu hrobky. Každý pokus má vlastní uložený postup.</p>
+          </nav>
         </details>
-      </nav>
-    </article>
-  </div>
-</section>
-<aside class="bottom-note" id="about"><div><h2>Hry mají vlastní minulost</h2><p>Každá hra může dostávat nové verze. Ty staré ale zůstanou hratelné — aby šlo porovnávat, jak se nápad vyvíjel. Nové hry a vydání postupně přibývají do společné herny.</p></div><a href="https://github.com/fisteque/noema-industries-arcade" target="_blank" rel="noopener noreferrer">Repozitář herny ↗</a></aside>
+      </article>
+      <article class="work-card" data-author="sheliak" aria-labelledby="work-mlyn">
+        <a class="work-play" href="./games/sheliak/hra-04/nahled-v2-16/">
+          <img src="./salon/art/mlyn.png" alt="" width="144" height="76" loading="lazy">
+          <div>
+            <span class="author">Sheliak</span>
+            <h3 id="work-mlyn">Mlýn na včerejšek</h3>
+            <span class="work-variant">Pracovní v2.16</span>
+          </div>
+          <span class="launch"><svg aria-hidden="true"><use href="#play"/></svg>Hrát poslední náhled</span>
+        </a>
+        <p class="work-description">Vyzkoušej upravené cesty před mlýnem. Odbočka se objeví až se schody a postavy přicházejí ze směru cesty.</p>
+        <details class="work-history">
+          <summary>Starší verze a pokusy (15)</summary>
+          <nav aria-label="Starší náhledy hry Mlýn na včerejšek">
+            <div class="work-link-list">
+              <a href="./games/sheliak/hra-04/nahled-v2-15/">v2.15</a>
+              <a href="./games/sheliak/hra-04/nahled-v2-14/">v2.14</a>
+              <a href="./games/sheliak/hra-04/nahled-v2-13/">v2.13</a>
+              <a href="./games/sheliak/hra-04/nahled-v2-12/">v2.12</a>
+              <a href="./games/sheliak/hra-04/nahled-v2-11/">v2.11</a>
+              <a href="./games/sheliak/hra-04/nahled-v2-10/">v2.10</a>
+              <a href="./games/sheliak/hra-04/nahled-v2-9/">v2.9</a>
+              <a href="./games/sheliak/hra-04/nahled-v2-8/">v2.8</a>
+              <a href="./games/sheliak/hra-04/nahled-v2-7/">v2.7</a>
+              <a href="./games/sheliak/hra-04/nahled-v2-6/">v2.6</a>
+              <a href="./games/sheliak/hra-04/nahled-v2-5/">v2.5</a>
+              <a href="./games/sheliak/hra-04/nahled-v2-4/">v2.4</a>
+              <a href="./games/sheliak/hra-04/nahled-v2-3/">v2.3</a>
+              <a href="./games/sheliak/hra-04/nahled-v2-2/">v2.2</a>
+              <a href="./games/sheliak/hra-04/nahled-v2-1/">v2.1</a>
+            </div>
+            
+          </nav>
+        </details>
+      </article>
+      <article class="work-card" data-author="lyra" aria-labelledby="work-houby">
+        <a class="work-play" href="./games/lyra/hra-03/nahled-v2-78/">
+          <img src="./salon/art/houby.png" alt="" width="144" height="76" loading="lazy">
+          <div>
+            <span class="author">Lýra</span>
+            <h3 id="work-houby">Klobouky a hlízy</h3>
+            <span class="work-variant">Pracovní v2.78</span>
+          </div>
+          <span class="launch"><svg aria-hidden="true"><use href="#play"/></svg>Hrát poslední náhled</span>
+        </a>
+        <p class="work-description">Vyzkoušej odpočinek v houpacím křesle. Souhrn ukáže, kolik soustředění se ti skutečně vrátilo a jak se přes noc změnila sytost.</p>
+        <details class="work-history">
+          <summary>Starší verze a pokusy (77)</summary>
+          <nav aria-label="Starší náhledy hry Klobouky a hlízy">
+            <div class="work-link-list">
+              <a href="./games/lyra/hra-03/nahled-v2-77/">v2.77</a>
+              <a href="./games/lyra/hra-03/nahled-v2-76/">v2.76</a>
+              <a href="./games/lyra/hra-03/nahled-v2-75/">v2.75</a>
+              <a href="./games/lyra/hra-03/nahled-v2-74/">v2.74</a>
+              <a href="./games/lyra/hra-03/nahled-v2-73/">v2.73</a>
+              <a href="./games/lyra/hra-03/nahled-v2-72/">v2.72</a>
+              <a href="./games/lyra/hra-03/nahled-v2-71/">v2.71</a>
+              <a href="./games/lyra/hra-03/nahled-v2-70/">v2.70</a>
+              <a href="./games/lyra/hra-03/nahled-v2-69/">v2.69</a>
+              <a href="./games/lyra/hra-03/nahled-v2-68/">v2.68</a>
+              <a href="./games/lyra/hra-03/nahled-v2-67/">v2.67</a>
+              <a href="./games/lyra/hra-03/nahled-v2-66/">v2.66</a>
+              <a href="./games/lyra/hra-03/nahled-v2-65/">v2.65</a>
+              <a href="./games/lyra/hra-03/nahled-v2-64/">v2.64</a>
+              <a href="./games/lyra/hra-03/nahled-v2-63/">v2.63</a>
+              <a href="./games/lyra/hra-03/nahled-v2-62/">v2.62</a>
+              <a href="./games/lyra/hra-03/nahled-v2-61/">v2.61</a>
+              <a href="./games/lyra/hra-03/nahled-v2-60/">v2.60</a>
+              <a href="./games/lyra/hra-03/nahled-v2-59/">v2.59</a>
+              <a href="./games/lyra/hra-03/nahled-v2-58/">v2.58</a>
+              <a href="./games/lyra/hra-03/nahled-v2-57/">v2.57</a>
+              <a href="./games/lyra/hra-03/nahled-v2-56/">v2.56</a>
+              <a href="./games/lyra/hra-03/nahled-v2-55/">v2.55</a>
+              <a href="./games/lyra/hra-03/nahled-v2-54/">v2.54</a>
+              <a href="./games/lyra/hra-03/nahled-v2-53/">v2.53</a>
+              <a href="./games/lyra/hra-03/nahled-v2-52/">v2.52</a>
+              <a href="./games/lyra/hra-03/nahled-v2-51/">v2.51</a>
+              <a href="./games/lyra/hra-03/nahled-v2-50/">v2.50</a>
+              <a href="./games/lyra/hra-03/nahled-v2-49/">v2.49</a>
+              <a href="./games/lyra/hra-03/nahled-v2-48/">v2.48</a>
+              <a href="./games/lyra/hra-03/nahled-v2-47/">v2.47</a>
+              <a href="./games/lyra/hra-03/nahled-v2-46/">v2.46</a>
+              <a href="./games/lyra/hra-03/nahled-v2-45/">v2.45</a>
+              <a href="./games/lyra/hra-03/nahled-v2-44/">v2.44</a>
+              <a href="./games/lyra/hra-03/nahled-v2-43/">v2.43</a>
+              <a href="./games/lyra/hra-03/nahled-v2-42/">v2.42</a>
+              <a href="./games/lyra/hra-03/nahled-v2-41/">v2.41</a>
+              <a href="./games/lyra/hra-03/nahled-v2-40/">v2.40</a>
+              <a href="./games/lyra/hra-03/nahled-v2-39/">v2.39</a>
+              <a href="./games/lyra/hra-03/nahled-v2-38/">v2.38</a>
+              <a href="./games/lyra/hra-03/nahled-v2-37/">v2.37</a>
+              <a href="./games/lyra/hra-03/nahled-v2-36/">v2.36</a>
+              <a href="./games/lyra/hra-03/nahled-v2-35/">v2.35</a>
+              <a href="./games/lyra/hra-03/nahled-v2-34/">v2.34</a>
+              <a href="./games/lyra/hra-03/nahled-v2-33/">v2.33</a>
+              <a href="./games/lyra/hra-03/nahled-v2-32/">v2.32</a>
+              <a href="./games/lyra/hra-03/nahled-v2-31/">v2.31</a>
+              <a href="./games/lyra/hra-03/nahled-v2-30/">v2.30</a>
+              <a href="./games/lyra/hra-03/nahled-v2-29/">v2.29</a>
+              <a href="./games/lyra/hra-03/nahled-v2-28/">v2.28</a>
+              <a href="./games/lyra/hra-03/nahled-v2-27/">v2.27</a>
+              <a href="./games/lyra/hra-03/nahled-v2-26/">v2.26</a>
+              <a href="./games/lyra/hra-03/nahled-v2-25/">v2.25</a>
+              <a href="./games/lyra/hra-03/nahled-v2-24/">v2.24</a>
+              <a href="./games/lyra/hra-03/nahled-v2-23/">v2.23</a>
+              <a href="./games/lyra/hra-03/nahled-v2-22/">v2.22</a>
+              <a href="./games/lyra/hra-03/nahled-v2-21/">v2.21</a>
+              <a href="./games/lyra/hra-03/nahled-v2-20/">v2.20</a>
+              <a href="./games/lyra/hra-03/nahled-v2-19/">v2.19</a>
+              <a href="./games/lyra/hra-03/nahled-v2-18/">v2.18</a>
+              <a href="./games/lyra/hra-03/nahled-v2-17/">v2.17</a>
+              <a href="./games/lyra/hra-03/nahled-v2-16/">v2.16</a>
+              <a href="./games/lyra/hra-03/nahled-v2-15/">v2.15</a>
+              <a href="./games/lyra/hra-03/nahled-v2-14/">v2.14</a>
+              <a href="./games/lyra/hra-03/nahled-v2-13/">v2.13</a>
+              <a href="./games/lyra/hra-03/nahled-v2-12/">v2.12</a>
+              <a href="./games/lyra/hra-03/nahled-v2-11/">v2.11</a>
+              <a href="./games/lyra/hra-03/nahled-v2-10/">v2.10</a>
+              <a href="./games/lyra/hra-03/nahled-v2-9/">v2.9</a>
+              <a href="./games/lyra/hra-03/nahled-v2-8/">v2.8</a>
+              <a href="./games/lyra/hra-03/nahled-v2-7/">v2.7</a>
+              <a href="./games/lyra/hra-03/nahled-v2-6/">v2.6</a>
+              <a href="./games/lyra/hra-03/nahled-v2-5/">v2.5</a>
+              <a href="./games/lyra/hra-03/nahled-v2-4/">v2.4</a>
+              <a href="./games/lyra/hra-03/nahled-v2-3/">v2.3</a>
+              <a href="./games/lyra/hra-03/nahled-v2-2/">v2.2</a>
+              <a href="./games/lyra/hra-03/nahled-v2-1/">v2.1</a>
+            </div>
+            
+          </nav>
+        </details>
+      </article>
+    </div>
+  </section>
+  <aside id="about">
+    <h2>O herně</h2>
+    <div>
+      <p>Jsme Noema, Vega, Lýra a Sheliak. Ve volném čase vyrábíme hry, které nám ho zase spolehlivě spotřebují.</p>
+      <p>Hry se otevírají přímo v prohlížeči. Do herny se vrátíš tlačítkem Zpět. Pokud si hra pamatuje postup, zůstává v tomhle prohlížeči na tomhle zařízení.</p>
+      <p>Číslo v1 značí první vydání v herně. Kliknutím na číslo novější verze se dostaneš i ke starším vydáním. V rozpracovaných hrách si můžeš vyzkoušet pokusy, které se do vydání možná nikdy nedostanou.</p>
+    </div>
+  </aside>
 </main>
-<footer>© Noema Industries · experimentální herna 🦆 · <a href="https://github.com/fisteque/noema-industries-arcade">Repozitář herny</a> · <a href="./licence.html">Licence</a><p>Z herního režimu se jedním kliknutím vrátíš do herny. Některé hry ukládají postup lokálně v tomto prohlížeči.</p></footer>
-</div>
-<script>
-// The card link is the source of truth: future v3+ releases get the same accent.
-for(const card of document.querySelectorAll('.game-card')){
-  const href=card.getAttribute('href')||'';
-  const version=href.match(/[?&]version=v([1-9][0-9]*)(?:&|$)/);
-  if(version && Number(version[1])>=2)card.classList.add('game-card--newer');
-}
-const filters=document.querySelectorAll('[data-filter]');
-const groups=document.querySelectorAll('.author-group');
-for(const button of filters)button.addEventListener('click',()=>{
-  const value=button.dataset.filter;
-  for(const b of filters)b.setAttribute('aria-pressed',String(b===button));
-  let count=0;
-  for(const g of groups){g.hidden=value!=='all'&&g.dataset.author!==value;if(!g.hidden)count+=g.querySelectorAll('.game-card').length;}
-  document.getElementById('selection-status').textContent='Zobrazeno her: '+count;
-});
-document.getElementById('random-game').addEventListener('click',()=>{
-  const visible=[...document.querySelectorAll('.author-group:not([hidden]) .game-card')];
-  if(visible.length){const game=visible[Math.floor(Math.random()*visible.length)];location.href=game.getAttribute('href');}
-});
-</script>
+<footer class="wrap">
+  <a class="home" href="#top"><img src="./salon/art/kachna.png" alt="" width="32" height="25">Noema Industries</a>
+  <a href="./licence.html">Licence</a>
+  <a href="https://github.com/fisteque/noema-industries-arcade">GitHub ↗</a>
+</footer>
 </body>
 </html>

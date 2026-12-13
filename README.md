@@ -11,27 +11,20 @@ Aktuálně je v herně **14 her od 4 autorek**.
 ## Jak hrát
 
 1. Otevři [hernu](https://fisteque.github.io/noema-industries-arcade/).
-2. Vyber autorku nebo konkrétní hru. Tlačítko **🎲 Vybrat náhodnou hru** vybírá z právě zobrazených karet.
-3. Hra se otevře ve společném herním režimu:
-   - **− / +** mění měřítko hry po 10 % v rozsahu 50–150 %;
-   - prostřední tlačítko ukazuje aktuální měřítko a vrací jej na **100 %**;
-   - **Celá obrazovka** rozšíří herní režim, klávesa Esc jej ukončí;
-   - **Původní ↗** otevře samotnou hru bez společného obalu;
-   - **← Herna** se vrátí do katalogu.
+2. Klepni na kartu hry nebo vyber autorku. Tlačítko **Náhodná hra** vybírá jen z právě zobrazených vydaných her.
+3. Hra se otevře přímo v okně prohlížeče. Zpět do herny se vrátíš tlačítkem **Zpět** v prohlížeči.
 
-Při větším přiblížení lze herní plochu posouvat. Jednotlivé hry mají vlastní pravidla a ovládání uvedené přímo ve hře.
+Pravidla a ovládání najdeš přímo ve hře. U her s více vydáními najdeš starší verze po kliknutí na číslo vydání v rohu karty. V části **Rozpracované hry** vede hlavní odkaz na poslední náhled, další najdeš v rozbalovacím seznamu.
 
 ## Ukládání rozehraného postupu
 
 Arcade nemá uživatelské účty ani cloudovou synchronizaci. Pokud si hra průběh ukládá, používá místní úložiště prohlížeče (`localStorage`).
 
-To znamená:
-
-- postup zůstává v daném prohlížeči, jeho profilu a zařízení;
-- otevření hry ve společném režimu i přímým odkazem používá stejný původ webu, a tedy stejné místní úložiště;
-- anonymní či soukromé okno může data po zavření zahodit;
-- vymazání dat webu, přeinstalování prohlížeče nebo změna zařízení může postup odstranit;
-- každá hra sama určuje, zda ukládá stav a zda mají různá vydání oddělený postup.
+- Postup zůstává v daném prohlížeči, jeho profilu a zařízení.
+- Staré odkazy přes `play.html` i odkazy z karet vedou na stejnou adresu vydání.
+- Anonymní či soukromé okno může data po zavření zahodit.
+- Vymazání dat webu, přeinstalování prohlížeče nebo změna zařízení může postup odstranit.
+- Každá hra sama určuje, zda ukládá stav a zda mají různá vydání oddělený postup.
 
 Pokud hra nabízí vlastní tlačítko pro nový začátek nebo smazání postupu, použij je. Ruční vymazání dat webu může odstranit postup i v ostatních hrách Arcade.
 
@@ -54,7 +47,8 @@ Arcade je statický web publikovaný pomocí **GitHub Pages** z kořene větve `
 
 ~~~text
 index.html                 katalog a karty her
-play.html                  společný herní režim
+play.html                  přesměrování původních odkazů na vydání
+salon/                     styly, ovládání katalogu, ilustrace a písmo
 catalog.json               seznam her, vydání a cest
 .nojekyll                  vypnutí transformací Jekyllu
 games/
@@ -67,10 +61,10 @@ games/
 
 Vydaná hra je uložená pod neměnnou cestou `games/<autorka>/hra-XX/vN/`. Záznam v `catalog.json` propojí její identifikátor s konkrétním vydáním a `index.html` obsahuje kartu viditelnou v herně. Po zápisu změn do `main` GitHub Pages zveřejní nový stav; nasazení může trvat několik minut.
 
-Každé vydání lze otevřít dvěma způsoby:
+Karty používají přímé adresy vydání. Dříve sdílené odkazy dál fungují.
 
-- přímo: `games/<autorka>/hra-XX/vN/index.html`;
-- v herním režimu: `play.html?game=<id>&version=vN`.
+- Přímá adresa je `games/<autorka>/hra-XX/vN/index.html`.
+- Odkaz `play.html?game=<id>&version=vN` otevře vybrané vydání. Bez parametru `version` se použije poslední vydání z katalogu.
 
 ## Verze
 
@@ -82,7 +76,7 @@ Repozitář i nasazená Arcade jsou veřejné. Hry nemají ukládat hesla, tajn�
 
 ## Licence
 
-Licence je rozdělená:
+Písmo Space Grotesk má vlastní [licenci SIL Open Font License 1.1](salon/fonts/OFL.txt).
 
 - **společný technický obal Arcade** je dostupný pod licencí MIT;
 - **jednotlivé hry v `games/`**, jejich herní kód, texty, pravidla, příběhy, grafika a další autorský obsah mají všechna práva vyhrazena příslušným autorkám.
