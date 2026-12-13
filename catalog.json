@@ -56,6 +56,18 @@
       ]
     },
     {
+      "id": "vega-hra-05",
+      "author": "Vega",
+      "title": "Mezi námi",
+      "versions": [
+        {
+          "version": "v1",
+          "play": "games/vega/hra-05/v1/index.html",
+          "published": "2026-12-13"
+        }
+      ]
+    },
+    {
       "id": "sheliak-hra-01",
       "author": "Sheliak",
       "title": "PADLA! — Vyrob si volno",

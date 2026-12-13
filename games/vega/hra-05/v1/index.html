@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Vega"><meta name="theme-color" content="#0e1831"><title>Mezi námi · Noční mýtina</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9q2-.5 4 .5M15 9.5q2-1 4-.5"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8Z"/></symbol>
+<symbol id="skip" viewBox="0 0 24 24"><path d="M5 5v14l10-7ZM19 5v14"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M12 4 6 9H3v6h3l6 5ZM16 9l6 6M22 9l-6 6"/></symbol>
+<symbol id="loud" viewBox="0 0 24 24"><path d="M12 4 6 9H3v6h3l6 5ZM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><path d="M8 8a4.1 4.1 0 1 1 6 3.65Q12 13 12 15M12 19h.01" stroke-width="2.3"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><path d="M20 15a9.1 9.1 0 0 1-11-12A9.1 9.1 0 1 0 20 15Z"/><path fill="currentColor" stroke="none" d="M17 1q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="restart" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+<symbol id="jump" viewBox="0 0 24 24"><path d="M2 5v14l10-7ZM12 5v14l10-7Z"/></symbol>
+</defs></svg>
+<main id="world">
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="life" aria-label="Mýtina se třemi květy, Jiskrou a Mechem"></canvas>
+<div class="vignette"></div>
+<header>
+ <div class="brand">
+ <svg viewBox="0 0 58 54" class="mark" aria-hidden="true">
+ <g fill="#ffe2a3"><path d="M23 5C25 23 25 23 41 26C25 29 25 29 23 48C20 29 20 29 5 26C20 23 20 23 23 5Z"/><path d="M41 1Q42 12 52 13Q42 14 41 25Q40 14 31 13Q40 12 41 1ZM43 29Q44 37 51 38Q44 39 43 47Q42 39 35 38Q42 37 43 29Z"/></g><path stroke="#ffe2a3" stroke-width="1.3" fill="none" d="M11 8C-5 20 3 49 29 50C38 50 49 46 54 35"/></svg>
+ <h1>Mezi námi</h1>
+ </div>
+ <div class="headtools">
+ <button class="glass" id="journal"><svg><use href="#book"/></svg>Deník</button>
+ <button class="glass circle" id="audio" aria-label="Zapnout zvuk" title="Zapnout zvuk" aria-pressed="false"><svg><use href="#silent"/></svg></button>
+ <button class="glass circle" id="helpBtn" aria-label="Jak mýtina funguje" title="Jak mýtina funguje"><svg><use href="#help"/></svg></button>
+ </div>
+</header>
+<div id="touch">
+ <button aria-label="Nektar do levého květu" data-flower="0"></button>
+ <button aria-label="Nektar do prostředního květu" data-flower="1"></button>
+ <button aria-label="Nektar do pravého květu" data-flower="2"></button>
+</div>
+<div class="spritelabel" id="tag0">Jiskra</div>
+<div class="spritelabel" id="tag1">Mech</div>
+<div id="note" role="status" hidden></div>
+<footer>
+ <div id="state"><span class="rule"></span><svg><use href="#sun"/></svg><span id="counter"></span><span class="rule"></span></div>
+ <div id="caption"></div>
+ <div id="dock" class="glass">
+ <button id="run" class="circle" aria-label="Pozastavit" title="Pozastavit"><svg><use href="#pause"/></svg></button>
+ <button id="step" title="Dokončit jedno kolo" aria-label="Dokončit jedno kolo"><svg><use href="#skip"/></svg></button>
+ <div id="speeds" role="group" aria-label="Rychlost">
+ <button aria-pressed="false" data-speed="0.5">0,5×</button><button aria-pressed="true" data-speed="1">1×</button><button aria-pressed="false" data-speed="4">4×</button><button aria-pressed="false" data-speed="16">16×</button>
+ </div>
+ <i></i>
+ <button id="settings"><svg><use href="#tune"/></svg><span>Podmínky</span></button>
+ </div>
+</footer>
+</main>
+<dialog id="modal" aria-labelledby="modalName">
+ <div class="modalHead"><h2 id="modalName"></h2><button class="circle" id="closeBtn" aria-label="Zavřít"><svg><use href="#close"/></svg></button></div>
+ <div id="page"></div>
+</dialog>
+<script src="model.js"></script><script src="painting.js"></script><script src="game.js"></script>
+</body></html>
