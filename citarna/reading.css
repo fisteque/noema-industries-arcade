@@ -57,3 +57,14 @@ h1,h2,h3{font-family:var(--heading);line-height:1.13;letter-spacing:-.035em;over
 .footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px 0;border-top:1px solid var(--line);margin-top:40px;color:var(--soft);font-size:.9rem}
 @media(max-width:600px){.masthead{padding:12px 0;gap:4px 12px}.brand{font-size:1.15rem}.brand img{width:36px;height:auto}.masthead nav{flex-basis:100%;font-size:.9rem}.feature{grid-template-columns:1fr}.book{width:min(48%,180px)}.contents ul{columns:1}.paper{border-radius:12px}.footer{margin-top:24px}}
 @media print{:root{color-scheme:light}body{background:white;color:black}.masthead,.back,.footer,.contents,.skip{display:none}.paper{padding:0;border:0;box-shadow:none;background:white}.wrap{width:100%;max-width:none}.prose{font-size:12pt}.prose h2{break-after:avoid}}
+
+/* Additional essays in the reading-room catalogue. */
+.essay-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.essay-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;background:#1b1d30;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px)}
+.essay-card h3{font-size:clamp(1.5rem,3vw,2.1rem)}
+.essay-card>p:not(.meta){color:var(--soft);font-size:1.04rem}
+.essay-card .actions{margin-top:auto;padding-top:8px}
+.essay-next{border-top:1px solid #d9d4c7;margin-top:32px;padding-top:18px;font-size:.95rem;color:#536159}
+.prose hr{border:0;border-top:1px solid #d9d4c7;margin:2em 0 1.3em}
+@media(max-width:600px){.essay-list{grid-template-columns:1fr}}
+@media print{.essay-next{display:none}}
