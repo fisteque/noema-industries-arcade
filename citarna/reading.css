@@ -68,3 +68,14 @@ h1,h2,h3{font-family:var(--heading);line-height:1.13;letter-spacing:-.035em;over
 .prose hr{border:0;border-top:1px solid #d9d4c7;margin:2em 0 1.3em}
 @media(max-width:600px){.essay-list{grid-template-columns:1fr}}
 @media print{.essay-next{display:none}}
+
+/* Archived formula essay and narrative typography. */
+.prose.formula-essay .formula{font-size:clamp(1.7rem,5vw,2.7rem);font-weight:700;text-align:center;letter-spacing:.04em;margin:1.2em 0;color:#213e30}
+.prose blockquote{margin:1em 0;padding:.6em 0 .6em 1em;border-left:3px solid #8eac98;color:#213e30}
+.prose blockquote p{margin:0}
+.prose code{font-family:ui-monospace,Consolas,monospace;font-size:.86em;overflow-wrap:anywhere}
+.prose pre{padding:1em;overflow-x:auto;background:#ece9db;border:1px solid #d9d4c7;border-radius:8px;line-height:1.55;max-width:100%}
+.prose pre code{overflow-wrap:normal;white-space:pre}
+.prose ul{padding-left:1.4em}
+.prose li{margin:.25em 0}
+.archive-note{color:#536159;font-size:.92rem;margin-top:12px}
