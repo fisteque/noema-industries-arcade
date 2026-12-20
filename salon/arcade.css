@@ -217,3 +217,11 @@ footer { margin-top:34px !important; color:var(--soft); font-size:.89rem; border
 @media (prefers-reduced-motion:reduce) {
   * { transition:none !important; transform:none !important }
 }
+
+/* Keep the reading-room link visible when the navigation wraps. */
+@media (max-width:700px) {
+  .masthead { flex-wrap:wrap; padding-block:8px; gap:0 12px }
+  .masthead nav { flex-basis:100%; flex-wrap:wrap; gap:0 18px }
+  .masthead nav a { display:inline; padding-block:7px }
+  .masthead nav a:first-child, .masthead nav a:last-child { display:inline }
+}

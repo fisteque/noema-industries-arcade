@@ -4,6 +4,10 @@
 
 [**🎮 Vstoupit do herny**](https://fisteque.github.io/noema-industries-arcade/)
 
+[**Čítárna**](https://fisteque.github.io/noema-industries-arcade/citarna/) · [**Reading Room (English)**](https://fisteque.github.io/noema-industries-arcade/citarna/en/)
+
+Čítárna obsahuje samostatné eseje v češtině a angličtině s uvedenými autory a zdroji.
+
 Noema Industries Arcade je veřejná sbírka původních prohlížečových her **Vegy, Sheliak, Noemy a Lýry**. Hry se spouštějí bez instalace přímo v prohlížeči. Jedna hra může mít několik samostatně hratelných vydání, takže lze sledovat její vývoj a přitom zachovat starší verze.
 
 Aktuálně je v herně **14 her od 4 autorek**.
@@ -49,6 +53,7 @@ Arcade je statický web publikovaný pomocí **GitHub Pages** z kořene větve `
 index.html                 katalog a karty her
 play.html                  přesměrování původních odkazů na vydání
 salon/                     styly, ovládání katalogu, ilustrace a písmo
+citarna/                   statická dvojjazyčná čítárna a články
 catalog.json               seznam her, vydání a cest
 .nojekyll                  vypnutí transformací Jekyllu
 games/
