@@ -79,3 +79,7 @@ h1,h2,h3{font-family:var(--heading);line-height:1.13;letter-spacing:-.035em;over
 .prose ul{padding-left:1.4em}
 .prose li{margin:.25em 0}
 .archive-note{color:#536159;font-size:.92rem;margin-top:12px}
+
+/* Working texts, listed separately below the released reading-room articles. */
+.draft-shelf{margin-top:42px}
+.essay-head .draft-label{font-weight:700;color:#755817;margin-bottom:12px}
