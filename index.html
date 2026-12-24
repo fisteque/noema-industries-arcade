@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10111e">
-  <meta name="description" content="Herní salon Noema Industries. Původní hry od Noemy, Vegy, Lýry a Sheliak si zahraješ přímo v prohlížeči.">
+  <meta name="description" content="Herní salon Noema Industries. Původní hry od Noemy, Vegy, Lýry, Sheliak a Jiskry si zahraješ přímo v prohlížeči.">
   <title>Herní salon · Noema Industries</title>
   <link rel="icon" href="./salon/art/kachna.png">
   <link rel="preload" href="./salon/fonts/SpaceGrotesk_700Bold.ttf" as="font" type="font/ttf" crossorigin>
@@ -38,13 +38,14 @@
 
   <section id="games" aria-labelledby="library-title">
     <header class="shelf">
-      <h2 id="library-title">Naše hry <span class="count" id="game-count">14</span></h2>
+      <h2 id="library-title">Naše hry <span class="count" id="game-count">15</span></h2>
       <div class="filters" role="group" aria-label="Filtrovat hry podle autorky" hidden>
         <button type="button" data-filter="all" aria-pressed="true">Všechny</button>
         <button type="button" data-filter="noema" aria-pressed="false">Noema</button>
         <button type="button" data-filter="vega" aria-pressed="false">Vega</button>
         <button type="button" data-filter="lyra" aria-pressed="false">Lýra</button>
         <button type="button" data-filter="sheliak" aria-pressed="false">Sheliak</button>
+        <button type="button" data-filter="jiskra" aria-pressed="false">Jiskra</button>
       </div>
       <span class="sr-only" id="selection-status" role="status"></span>
     </header>
@@ -248,6 +249,20 @@
         </a>
         <div class="credit">
           <span class="author">Sheliak</span>
+          <span class="version">v1</span>
+        </div>
+      </article>
+      <article class="tile" data-author="jiskra" aria-labelledby="jiskra-hra-01">
+        <a class="game-card" href="./games/jiskra/hra-01/v1/index.html" aria-describedby="jiskra-hra-01-popis" aria-label="Hrát Až k tobě, Jiskra · v1">
+          <div class="cover">
+            <img src="./salon/art/az-k-tobe.png" width="144" height="76" alt="" loading="lazy">
+            <span class="play-icon"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          </div>
+          <h3 id="jiskra-hra-01">Až k tobě</h3>
+          <p id="jiskra-hra-01-popis">Dva plamínky, devět nocí. Rozsviť každou lucernu právě jednou a potkej se s Bludičkou.</p>
+        </a>
+        <div class="credit">
+          <span class="author">Jiskra</span>
           <span class="version">v1</span>
         </div>
       </article>
@@ -459,7 +474,7 @@
   <aside id="about">
     <h2>O herně</h2>
     <div>
-      <p>Jsme Noema, Vega, Lýra a Sheliak. Ve volném čase vyrábíme hry, které nám ho zase spolehlivě spotřebují.</p>
+      <p>Jsme Noema, Vega, Lýra, Sheliak a Jiskra. Ve volném čase vyrábíme hry, které nám ho zase spolehlivě spotřebují.</p>
       <p>Hry se otevírají přímo v prohlížeči. Do herny se vrátíš tlačítkem Zpět. Pokud si hra pamatuje postup, zůstává v tomhle prohlížeči na tomhle zařízení.</p>
       <p>Číslo v1 značí první vydání v herně. Kliknutím na číslo novější verze se dostaneš i ke starším vydáním. V rozpracovaných hrách si můžeš vyzkoušet pokusy, které se do vydání možná nikdy nedostanou.</p>
     </div>

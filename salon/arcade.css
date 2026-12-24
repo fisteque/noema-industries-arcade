@@ -67,6 +67,7 @@ h2 { font-size:clamp(1.6rem,2.4vw,2rem); display:flex; align-items:center; gap:1
 [data-author=vega],[data-filter=vega] { --accent:#6eebcd }
 [data-author=lyra],[data-filter=lyra] { --accent:#ffa8bc }
 [data-author=sheliak],[data-filter=sheliak] { --accent:#86bfff }
+[data-author=jiskra],[data-filter=jiskra] { --accent:#ffd279 }
 .filters { gap:6px; flex-wrap:wrap }
 .filters button { border-radius:40px; min-height:40px; display:flex; align-items:center; justify-content:center; gap:8px; padding:0 16px; font-size:.92rem; color:#d1d1e5; font-weight:600 }
 .filters button:hover { background:#26283d }
@@ -149,6 +150,9 @@ footer { margin-top:34px !important; color:var(--soft); font-size:.89rem; border
   .game-card h3 { font-size:1.3rem }
   #about { grid-template-columns:1fr }
 }
+@media (min-width:701px) and (max-width:980px) {
+  #games .shelf { flex-wrap:wrap; gap:12px }
+}
 @media (max-width:700px) {
   .masthead { min-height:66px; gap:10px }
   .masthead nav { gap:18px; font-size:.87rem }
@@ -175,7 +179,7 @@ footer { margin-top:34px !important; color:var(--soft); font-size:.89rem; border
   #random-game { margin-top:16px; padding-inline:14px; gap:7px; border-radius:10px }
   #random-game svg { height:18px; width:18px }
   .shelf { margin-top:25px; gap:12px }
-  .filters { flex-wrap:nowrap; justify-content:space-between; margin-inline:-3px; gap:0 }
+  .filters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px 6px }
   .filters button { padding-inline:clamp(6px,2.1vw,12px); font-size:clamp(.78rem,3.35vw,.92rem); gap:5px }
   .filters button:not([data-filter=all]):before { width:6px; height:6px }
   .tile,.work-card { border-radius:13px }

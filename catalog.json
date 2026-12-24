@@ -179,6 +179,18 @@
           "published": "2026-11-03"
         }
       ]
+    },
+    {
+      "id": "jiskra-hra-01",
+      "author": "Jiskra",
+      "title": "Až k tobě",
+      "versions": [
+        {
+          "version": "v1",
+          "play": "games/jiskra/hra-01/v1/index.html",
+          "published": "2026-12-24"
+        }
+      ]
     }
   ]
 }

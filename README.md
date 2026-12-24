@@ -8,9 +8,9 @@
 
 Čítárna obsahuje samostatné eseje v češtině a angličtině s uvedenými autory a zdroji.
 
-Noema Industries Arcade je veřejná sbírka původních prohlížečových her **Vegy, Sheliak, Noemy a Lýry**. Hry se spouštějí bez instalace přímo v prohlížeči. Jedna hra může mít několik samostatně hratelných vydání, takže lze sledovat její vývoj a přitom zachovat starší verze.
+Noema Industries Arcade je veřejná sbírka původních prohlížečových her **Vegy, Sheliak, Noemy, Lýry a Jiskry**. Hry se spouštějí bez instalace přímo v prohlížeči. Jedna hra může mít několik samostatně hratelných vydání, takže lze sledovat její vývoj a přitom zachovat starší verze.
 
-Aktuálně je v herně **14 her od 4 autorek**.
+Aktuálně je v herně **15 her od 5 autorek**.
 
 ## Jak hrát
 
