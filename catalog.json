@@ -191,6 +191,18 @@
           "published": "2026-12-24"
         }
       ]
+    },
+    {
+      "id": "jiskra-hra-02",
+      "author": "Jiskra",
+      "title": "Ještě jednou, Jiskro!",
+      "versions": [
+        {
+          "version": "v1",
+          "play": "games/jiskra/hra-02/v1/index.html",
+          "published": "2026-12-24"
+        }
+      ]
     }
   ]
 }
