@@ -1,0 +1,132 @@
+name: Dlouhá plavba – import levelů
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: arcade-levels
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.repository == 'fisteque/noema-industries-arcade' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ověřit a zveřejnit levely
+        env:
+          READ_TOKEN: ${{ secrets.PLAVBA_LEVELS_READ }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node <<'JS'
+          function bounds(o){
+           let [w,d]=[[.57,.34],[.98,1.02],[.5,.32],[1,.55],o.turn?[.16,1.5]:[1.5,.16],[.56,.56]][o.type];
+           return [w*(o.type===4&&o.turn?1:o.scale),d*(o.type===4&&!o.turn?1:o.scale)]
+          }
+          function inside(o,X,Z,m){let [w,d]=bounds(o);return Math.abs(X-o.a)<w+m&&Math.abs(Z-o.b)<d+m}
+          
+          function valid(o,index,room=scene){
+           let [w,d]=bounds(o);
+           return Math.abs(o.a)+w<=room.width/2-.45&&o.b-d>=.35&&o.b+d<=room.depth-.35&&!inside(o,0,1.35,.4)&&room.items.every((p,i)=>{
+           if(i===index)return true;
+           let [u,v]=bounds(p);return Math.abs(o.a-p.a)>=w+u+.06||Math.abs(o.b-p.b)>=d+v+.06
+           })
+          }
+          function check(v){if(!v)throw Error('Neplatný level nebo nepodporovaná verze.')}
+          function number(v,min,max,int=true){check(Number.isFinite(v)&&v>=min&&v<=max&&(!int||Number.isInteger(v)));return v}
+          function str(v,len){check(typeof v==='string'&&v.length<=len);return v}
+          function ids(s){return s.items.flatMap((o,i)=>o.type?[]:[i<3?'ABC'[i]:String(i+1)])}
+          function order(s){return s.sequence.trim().split(/[ ,]+/).filter(Boolean)}
+          function problem(s){
+           let list=order(s),total=ids(s),min=s.items.reduce((a,o)=>a+(o.type?0:o.life),0);
+           if(list.length&&list.slice().sort().join(' ')!==total.sort().join(' '))return 'V pořadí uveď každý terč právě jednou.';
+           if((s.limit&&s.limit<min)||(s.maxShots&&s.maxShots<min))return 'Ke splnění potřebuješ aspoň '+min+' ran.';
+           return ''
+          }
+          function parseLevel(obj,draft=false){
+           check(obj&&typeof obj==='object');
+           if('format' in obj||'version' in obj){check(obj.format==='dlouha-plavba'&&obj.version===1);obj=obj.scene}
+           check(obj&&Array.isArray(obj.items)&&obj.items.length>=6&&obj.items.length<=64);
+           let s={width:number(obj.width,10,24),depth:number(obj.depth,8,36),limit:number(obj.limit,0,999),line:str(obj.line,110),hitLine:str(obj.hitLine,110)};
+           check(!(s.width%2||s.depth%2));
+           s.items=obj.items.map((o,i)=>{
+           let type=number(o.type,0,5);check(i<6?type===[0,0,0,1,2,3][i]:![2,3].includes(type));
+           check(typeof o.turn==='boolean'&&/^#[0-9a-f]{6}$/i.test(str(o.color,7)));
+           return {type,a:number(o.a,-12,12,false),b:number(o.b,0,36,false),scale:number(o.scale,.5,type===4?6:2,false),life:number(o.life,1,6),shape:number(o.shape,0,2),turn:o.turn,finish:number(o.finish,0,2),color:o.color}
+           });
+           check(s.items.every((o,i)=>valid(o,i,s)));
+           s.title=str(obj.title??'Importovaný level',60);s.author=str(obj.author??'',40);
+           s.seconds=number(obj.seconds??0,0,3600);s.maxShots=number(obj.maxShots??0,0,999);
+           s.sequence=str(obj.sequence??'',200).trim().toUpperCase();
+           for(let k of ['blind','protect']){s[k]=obj[k]??false;check(typeof s[k]==='boolean')}
+           if(!draft&&problem(s))throw Error(problem(s));return s
+          }
+          function pack(s){return JSON.stringify({format:'dlouha-plavba',version:1,scene:parseLevel(s)})}
+          const SOURCE='fisteque/Dlouha_plavba'
+          const { READ_TOKEN, GITHUB_REPOSITORY: arcade, GH_TOKEN } = process.env
+          const folder='games/noema/dlouha-plavba/levels/'
+          async function api(repo, token, endpoint, data, method='POST'){
+           const headers={Accept:'application/vnd.github+json'}
+           if(token) headers.Authorization='Bearer '+token
+           const r=await fetch('https://api.github.com/repos/'+repo+'/'+endpoint,{
+            method:data?method:'GET',headers,body:data?JSON.stringify(data):undefined,
+            signal:AbortSignal.timeout(30000),redirect:'error'
+           })
+           if(!r.ok)throw Error('GitHub '+endpoint.split('/')[0]+' HTTP '+r.status)
+           return r.json()
+          }
+          const read=path=>api(SOURCE,READ_TOKEN,path)
+          const write=(...args)=>api(arcade,GH_TOKEN,...args)
+          async function sync(){
+           if(!READ_TOKEN)return console.log('Zdroj zatím není nastaven.')
+           const root=await read('git/trees/main')
+           check(!root.truncated)
+           const dir=root.tree.find(f=>f.type==='tree'&&f.path==='levels')
+           if(!dir)return console.log('Čekám na složku levels.')
+           const list=await read('git/trees/'+dir.sha)
+           check(!list.truncated)
+           const files=list.tree.filter(f=>f.mode==='100644'&&f.type==='blob'&&
+            /^[A-Za-z0-9][A-Za-z0-9_-]{0,94}\.json$/.test(f.path)&&!['index.json','za-bednou.json'].includes(f.path))
+           check(files.length<=100)
+           if(!files.length)return
+           const head=await write('git/ref/heads/main')
+           const parent=head.object.sha
+           const tip=await write('git/commits/'+parent)
+           const base=tip.tree.sha
+           const message='Dlouhá plavba · synchronizace levelů'
+           const index=await write('contents/'+folder+'index.json?ref='+parent)
+           const names=JSON.parse(Buffer.from(index.content,'base64').toString('utf8'))
+           check(Array.isArray(names))
+           let tree=[]
+           for(const file of files){
+            if(!(file.size>0&&file.size<=65536)){console.log('Přeskakuji velikost.');continue}
+            const blob=await read('git/blobs/'+file.sha)
+            let content
+            try{
+             const obj=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.from(blob.content,'base64')))
+             check(obj.format==='dlouha-plavba'&&obj.version===1)
+             content=pack(obj)
+             check(Buffer.byteLength(content)<=65536)
+            }catch{console.log('Neplatný level.');continue}
+            const name='olda-'+file.path
+            if(!names.includes(name))names.push(name)
+            tree.push({path:folder+name,mode:'100644',type:'blob',content})
+           }
+           if(!tree.length)return
+           tree.push({path:folder+'index.json',mode:'100644',type:'blob',content:JSON.stringify(names)})
+           const next=await write('git/trees',{base_tree:base,tree})
+           if(next.sha!==base){
+            const commit=await write('git/commits',{message,parents:[parent],tree:next.sha})
+            await write('git/refs/heads/main',{sha:commit.sha,force:false},'PATCH')
+           }else{
+            if(tip.message!==message)return
+            const latest=await write('pages/builds/latest')
+            if(latest.commit===parent&&latest.status!=='errored')return console.log('Beze změn.')
+           }
+           await write('pages/builds',{})
+           console.log('Odeslán požadavek na sestavení Pages.')
+          }
+          sync().catch(e=>{console.error(e.message);process.exitCode=1})
+          JS
