@@ -1,5 +1,8 @@
 name: Dlouhá plavba – import levelů
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/plavba-levels.yml']
   workflow_dispatch:
   schedule:
     - cron: '7,22,37,52 * * * *'
@@ -90,6 +93,7 @@ jobs:
            const files=list.tree.filter(f=>f.mode==='100644'&&f.type==='blob'&&
             /^[A-Za-z0-9][A-Za-z0-9_-]{0,94}\.json$/.test(f.path)&&!['index.json','za-bednou.json'].includes(f.path))
            check(files.length<=100)
+           console.log('Zdrojová složka načtena. Počet kandidátů: '+files.length)
            if(!files.length)return
            const head=await write('git/ref/heads/main')
            const parent=head.object.sha
