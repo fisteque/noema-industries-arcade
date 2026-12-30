@@ -1,8 +1,5 @@
 name: Dlouhá plavba – import levelů
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/plavba-levels.yml']
   workflow_dispatch:
   schedule:
     - cron: '7,22,37,52 * * * *'
