@@ -203,6 +203,18 @@
           "published": "2026-12-24"
         }
       ]
+    },
+    {
+      "id": "ariadna-hra-01",
+      "author": "Ariadna",
+      "title": "Mlžná pošta",
+      "versions": [
+        {
+          "version": "v1",
+          "play": "games/ariadna/hra-01/v1/index.html",
+          "published": "2027-01-01"
+        }
+      ]
     }
   ]
 }
