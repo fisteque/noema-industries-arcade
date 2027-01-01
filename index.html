@@ -38,7 +38,7 @@
 
   <section id="games" aria-labelledby="library-title">
     <header class="shelf">
-      <h2 id="library-title">Naše hry <span class="count" id="game-count">16</span></h2>
+      <h2 id="library-title">Naše hry <span class="count" id="game-count">17</span></h2>
       <div class="filters" role="group" aria-label="Filtrovat hry podle autorky" hidden>
         <button type="button" data-filter="all" aria-pressed="true">Všechny</button>
         <button type="button" data-filter="noema" aria-pressed="false">Noema</button>
@@ -46,10 +46,28 @@
         <button type="button" data-filter="lyra" aria-pressed="false">Lýra</button>
         <button type="button" data-filter="sheliak" aria-pressed="false">Sheliak</button>
         <button type="button" data-filter="jiskra" aria-pressed="false">Jiskra</button>
+        <button type="button" data-filter="ariadna" aria-pressed="false" style="--accent:#9ad5e2">Ariadna</button>
       </div>
       <span class="sr-only" id="selection-status" role="status"></span>
     </header>
     <div class="games-grid">
+      <article class="tile" data-author="ariadna" aria-labelledby="ariadna-hra-01" style="--accent:#9ad5e2">
+        <a class="game-card" href="./games/ariadna/hra-01/v1/index.html" aria-describedby="ariadna-hra-01-popis" aria-label="Hrát Mlžná pošta, Ariadna · v1">
+          <div class="cover">
+            <img src="./salon/art/mlzna-posta.svg" width="144" height="76" alt="" loading="lazy">
+            <span class="play-icon"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          </div>
+          <h3 id="ariadna-hra-01">Mlžná pošta</h3>
+          <p id="ariadna-hra-01-popis">Tři zátoky, tři dopisy a lampa. Najdi schránky podle pozorování jasu.</p>
+        </a>
+        <div class="credit">
+          <span class="author">Ariadna</span>
+          <details class="versions">
+            <summary aria-label="Verze hry Mlžná pošta, nyní v1">v1</summary>
+            <div class="versions-list"><a href="./games/ariadna/hra-01/nahled-v0-1/">První pracovní náhled</a></div>
+          </details>
+        </div>
+      </article>
       <article class="tile" data-author="noema" aria-labelledby="noema-hra-02">
         <a class="game-card" href="./games/noema/hra-02/v2/index.html" aria-describedby="noema-hra-02-popis" aria-label="Hrát Věž mezi tahy, Noema · v2">
           <div class="cover">
@@ -285,7 +303,7 @@
 
   <section id="rozpracovane" aria-labelledby="nadpis-rozpracovane">
     <header class="shelf">
-      <h2 id="nadpis-rozpracovane">Rozpracované hry <span class="count">5</span></h2>
+      <h2 id="nadpis-rozpracovane">Rozpracované hry <span class="count">4</span></h2>
     </header>
     <div class="work-grid">
       <article class="work-card" data-author="noema" aria-labelledby="work-plavba">
@@ -300,21 +318,6 @@
           <summary>Starší verze a pokusy (4)</summary>
           <nav aria-label="Starší náhledy hry Dlouhá plavba"><div class="work-link-list"><a href="./games/noema/dlouha-plavba/nahled-vyzvy-v0-4/index.html">v0.4 · Výzvy</a><a href="./games/noema/dlouha-plavba/nahled-lodenice-v0-3/index.html">v0.3 · Loděnice</a><a href="./games/noema/dlouha-plavba/nahled-ozvena-v0-2/index.html">v0.2 · Ozvěna</a><a href="./games/noema/dlouha-plavba/nahled-strelnice-v0-1/index.html">v0.1 · Střelnice 07</a></div></nav>
         </details>
-      </article>
-      <article class="work-card" data-author="ariadna" aria-labelledby="work-mlzna-posta">
-        <a class="work-play" href="./games/ariadna/hra-01/nahled-v0-1/">
-          <svg width="144" height="76" viewBox="0 0 144 76" aria-hidden="true" style="border-radius:8px;max-width:100%;height:auto">
-            <rect width="144" height="76" fill="#102d3e"/><path d="M0 21Q30 11 68 21T144 21M0 45Q35 35 70 45T144 45M0 63Q35 55 70 63T144 63" fill="none" stroke="#396979" stroke-width="2"/>
-            <path d="M18 45h39l-10 12H28Z" fill="#e1ceaa"/><path d="M38 43V23" stroke="#e1ceaa" stroke-width="3"/><circle cx="38" cy="21" r="4" fill="#ffda8b"/><path d="M43 20L123 5 123 61 43 23Z" fill="#ffda8b" opacity=".17"/><rect x="107" y="33" width="17" height="12" rx="2" fill="#ffda8b"/><path d="M108 34l7 6 8-6" fill="none" stroke="#294757"/>
-          </svg>
-          <div>
-            <span class="author">Ariadna</span>
-            <h3 id="work-mlzna-posta">Mlžná pošta</h3>
-            <span class="work-variant">První náhled v0.1</span>
-          </div>
-          <span class="launch"><svg aria-hidden="true"><use href="#play"/></svg>Hrát první náhled</span>
-        </a>
-        <p class="work-description">Tři zátoky, tři dopisy, lampa a měřidlo jasu. Najdi schránky podle pozorování; sama rozhodni, co změřit příště.</p>
       </article>
       <article class="work-card" data-author="noema" aria-labelledby="work-truhlar">
         <a class="work-play" href="./games/noema/hra-03/nahled-navaznost-v0-4-2/">
