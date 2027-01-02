@@ -37,7 +37,7 @@
       if (!release) { status.textContent = 'Tahle verze hry není v katalogu.'; return; }
       // Only a locally published release may be opened, never a URL from the query.
       if (typeof release.play !== 'string' ||
-          !/^games\/[a-z0-9-]+\/hra-[0-9]{2}\/v[0-9]+\/index\.html$/.test(release.play)) throw new Error();
+          !/^games\/[a-z0-9-]+\/hra-[0-9]{2}\/v[0-9]+(?:\.[0-9]+)?\/index\.html$/.test(release.play)) throw new Error();
       location.replace('./' + release.play);
     } catch {
       status.textContent = 'Katalog se nepodařilo načíst. Zkus hru otevřít přímo z herny.';
