@@ -228,6 +228,11 @@
           "version": "v2.2",
           "play": "games/ariadna/hra-01/v2.2/index.html",
           "published": "2027-01-02"
+        },
+        {
+          "version": "v2.3",
+          "play": "games/ariadna/hra-01/v2.3/index.html",
+          "published": "2027-01-02"
         }
       ]
     }
